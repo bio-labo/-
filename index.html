@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アイラ (ISLA) 公式PV</title>
+<meta name="description" content="のんびり島ぐらしゲーム『アイラ』の公式PV（48秒）。">
+<meta name="theme-color" content="#1f8f86">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 40px; gap: 18px; text-align: center; color: #fff;
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Meiryo", system-ui, sans-serif;
+    background: linear-gradient(180deg, #7fd3f7 0%, #38b6f0 45%, #1f8f86 100%);
+  }
+  .tag {
+    display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+    background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 900; line-height: 1.35; text-shadow: 0 2px 10px rgba(10, 70, 90, 0.4); }
+  .box {
+    position: relative; width: 100%; max-width: min(960px, calc((100vh - 300px) * 16 / 9)); min-width: 0; aspect-ratio: 16 / 9;
+    border-radius: 20px; overflow: hidden; background: #0b2a3a;
+    box-shadow: 0 14px 34px rgba(8, 50, 70, 0.4);
+  }
+  .box video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .fail {
+    display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
+    padding: 20px; font-size: 0.9rem; font-weight: 800; line-height: 1.7; background: rgba(10, 50, 70, 0.85);
+  }
+  .box.failed .fail { display: flex; }
+  .note { font-size: 0.82rem; font-weight: 700; opacity: 0.92; }
+  @media (max-width: 600px) {
+    body { padding: 24px 40px; justify-content: flex-start; padding-top: 48px; }
+    .box { border-radius: 14px; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <span class="tag">🌴 のんびり島ぐらしゲーム</span>
+  <h1>アイラ（ISLA）公式PV</h1>
+  <div class="box" id="box">
+    <video id="pv" controls playsinline preload="metadata"
+      src="aira_official_pv_wide_48s_light.webm" aria-label="アイラ 公式PV（48秒）"></video>
+    <div class="fail" role="status">この端末のブラウザでは、動画を再生できませんでした。<br>パソコンや Android の Chrome などで開いてみてください。</div>
+  </div>
+  <p class="note">🔊 音が出ます ・ 48秒</p>
+<script>
+'use strict';
+(function () {
+  const box = document.getElementById('box');
+  const v = document.getElementById('pv');
+  const fail = () => box.classList.add('failed');
+  if (!v.canPlayType('video/webm; codecs="vp9, opus"') && !v.canPlayType('video/webm')) fail();
+  v.addEventListener('error', fail);
+})();
+</script>
+</body>
+</html>
